@@ -42,7 +42,14 @@ export function WaterRipple({
     const simScene = new THREE.Scene();
     const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    } catch {
+      // No WebGL2 available: fall back to the plain background colour.
+      container.style.backgroundColor = backgroundColor;
+      return;
+    }
     renderer.setPixelRatio(dpr);
     renderer.setSize(container.clientWidth, container.clientHeight);
     container.appendChild(renderer.domElement);
@@ -52,9 +59,15 @@ export function WaterRipple({
     let width = container.clientWidth * dpr;
     let height = container.clientHeight * dpr;
 
+    // Many mobile GPUs (notably iOS Safari) can't render to or linearly filter
+    // 32-bit float textures; the simulation then yields NaN/Inf and the canvas
+    // turns solid white. Use full floats only when fully supported, otherwise
+    // half floats (filterable in core WebGL2).
+    const ext = renderer.extensions;
+    const fullFloat = ext.has("EXT_color_buffer_float") && ext.has("OES_texture_float_linear");
     const rtOptions: THREE.RenderTargetOptions = {
       format: THREE.RGBAFormat,
-      type: THREE.FloatType,
+      type: fullFloat ? THREE.FloatType : THREE.HalfFloatType,
       minFilter: THREE.LinearFilter,
       magFilter: THREE.LinearFilter,
       stencilBuffer: false,
@@ -142,7 +155,8 @@ export function WaterRipple({
     const onTouchMove = (e: TouchEvent) => setPointer(e.touches[0].clientX, e.touches[0].clientY);
     const clearPointer = () => mouse.set(0, 0);
 
-    window.addEventListener("resize", onResize);
+    const resizeObserver = new ResizeObserver(onResize);
+    resizeObserver.observe(container);
     window.addEventListener("pointermove", onPointerMove);
     window.addEventListener("touchmove", onTouchMove, { passive: true });
     window.addEventListener("touchend", clearPointer);
@@ -179,7 +193,7 @@ export function WaterRipple({
     return () => {
       cancelAnimationFrame(rafId);
       observer.disconnect();
-      window.removeEventListener("resize", onResize);
+      resizeObserver.disconnect();
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("touchmove", onTouchMove);
       window.removeEventListener("touchend", clearPointer);

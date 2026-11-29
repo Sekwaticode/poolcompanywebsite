@@ -6,7 +6,7 @@ const NAV_LINKS = ["Home", "About Us", "Services", "Projects", "Blogs"];
 
 export default function Hero() {
   return (
-    <section className="relative h-dvh w-full overflow-hidden">
+    <section className="relative min-h-dvh w-full overflow-hidden pb-[28vh] sm:pb-0">
       <WaterRipple text="POOLIFY" backgroundColor="#0077BE" />
 
       <header className="relative z-10 mx-auto flex max-w-7xl items-center justify-between px-6 py-6 lg:px-10">

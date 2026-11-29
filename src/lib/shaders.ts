@@ -57,6 +57,10 @@ void main() {
         }
     }
 
+    // Keep values bounded so half-float targets can't overflow to Inf/NaN.
+    pressure = clamp(pressure, -10.0, 10.0);
+    pVel = clamp(pVel, -10.0, 10.0);
+
     gl_FragColor = vec4(pressure, pVel,
         (p_right - p_left) / 2.0,
         (p_up - p_down) / 2.0);
@@ -78,6 +82,9 @@ varying vec2 vUv;
 
 void main() {
     vec4 data = texture2D(textureA, vUv);
+    // Guard against NaN/Inf from bad float targets (would render solid white).
+    if (!(abs(data.z) < 1.0e4) || !(abs(data.w) < 1.0e4)) data = vec4(0.0);
+    data.zw = clamp(data.zw, -1.0, 1.0);
 
     vec2 distortion = 0.3 * data.zw;
     vec4 color = texture2D(textureB, vUv + distortion);
@@ -86,6 +93,6 @@ void main() {
     vec3 lightDir = normalize(vec3(-3.0, 10.0, 3.0));
     float specular = pow(max(0.0, dot(normal, lightDir)), 60.0) * 1.5;
 
-    gl_FragColor = color + vec4(specular);
+    gl_FragColor = vec4(color.rgb + specular, color.a);
 }
 `;
