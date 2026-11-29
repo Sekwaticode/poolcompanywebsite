@@ -1,5 +1,6 @@
 import AccordionGallery, { type AccordionGalleryItem } from "@/components/ui/AccordionGallery";
 import { Logo } from "@/components/logo";
+import { AquaButton } from "@/components/ui/aqua-button";
 
 const PROJECTS: AccordionGalleryItem[] = [
   {
@@ -50,17 +51,9 @@ export default function RecentProjects() {
             </h2>
           </div>
 
-          <a
-            href="#quote"
-            className="group flex shrink-0 items-center gap-6 rounded-full bg-pool py-1 pl-5 pr-1 text-sm font-semibold uppercase text-white shadow-lg shadow-pool/20 transition hover:shadow-xl hover:shadow-pool/30"
-          >
+          <AquaButton href="#quote" className="shrink-0">
             Request a Quote
-            <span className="grid size-9 place-items-center rounded-full bg-white text-navy transition group-hover:rotate-45">
-              <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden>
-                <path d="M7 17 17 7M8 7h9v9" />
-              </svg>
-            </span>
-          </a>
+          </AquaButton>
         </div>
 
         <AccordionGallery

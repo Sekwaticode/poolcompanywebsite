@@ -1,5 +1,6 @@
 import CountUp from "@/components/ui/CountUp";
 import { Logo } from "@/components/logo";
+import { AquaButton } from "@/components/ui/aqua-button";
 
 type Stat = { value: number; suffix: string; label: string };
 
@@ -41,6 +42,10 @@ export default function OurApproach() {
                   Whether you&rsquo;re looking for a place to relax, entertain, exercise, or bring the family
                   together, we&rsquo;ll help you create a pool that fits the way you live.
                 </p>
+
+                         <AquaButton href="#quote" className="mt-9">
+                                 Contact Us
+                               </AquaButton>
               </div>
               <img
                 src="/projects/ocean-edge.png"
@@ -55,6 +60,7 @@ export default function OurApproach() {
               installation process, creating outdoor spaces that look exceptional, function beautifully, and are
               made to last.
             </p>
+            
           </div>
         </div>
 

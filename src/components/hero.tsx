@@ -1,4 +1,5 @@
 import { Logo } from "@/components/logo";
+import { AquaButton } from "@/components/ui/aqua-button";
 import { GoogleRating } from "@/components/ui/google-rating";
 import { WaterRipple } from "@/components/ui/water-ripple";
 
@@ -32,17 +33,12 @@ export default function Hero() {
           </button>
         </nav>
 
-        <a
-          href="tel:+15550194827"
-          className="flex items-center gap-3 rounded-full bg-white/15 py-1.5 pl-1.5 pr-1.5 text-sm font-semibold uppercase ring-1 ring-white/20 backdrop-blur-md transition hover:bg-white/25 sm:pr-5"
-        >
-          <span className="grid size-9 place-items-center rounded-full bg-white text-navy">
-            <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden>
-              <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" />
-            </svg>
-          </span>
+        <AquaButton href="tel:+15550194827" size="sm" aria-label="Call (555) 019-4827">
+          <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden>
+            <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" />
+          </svg>
           <span className="hidden sm:inline">Call (555) 019-4827</span>
-        </a>
+        </AquaButton>
       </header>
 
       <section className="relative z-10 mx-auto flex max-w-3xl flex-col items-center px-6 pt-[6vh] text-center sm:pt-[9vh]">
@@ -57,17 +53,9 @@ export default function Hero() {
           designed around your property, lifestyle, and budget.
         </p>
 
-        <a
-          href="#quote"
-          className="group mt-9 flex items-center gap-6 rounded-full bg-white py-1.5 pl-6 pr-1.5 text-sm font-semibold uppercase text-navy shadow-lg shadow-black/10 transition hover:shadow-xl"
-        >
+        <AquaButton href="#quote" className="mt-9">
           Request a Quote
-          <span className="grid size-10 place-items-center rounded-full bg-navy text-white transition group-hover:rotate-45">
-            <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden>
-              <path d="M7 17 17 7M8 7h9v9" />
-            </svg>
-          </span>
-        </a>
+        </AquaButton>
       </section>
     </section>
   );
