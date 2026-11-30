@@ -182,14 +182,16 @@
   }
   .ag-panel {
     min-height: 84px;
+    transition: min-height 0.6s cubic-bezier(0.215, 0.61, 0.355, 1);
     transform: none !important;
   }
   .ag-panel--active {
     min-height: 320px;
   }
+  /* Matches the open panel's height; the extra width covers the parallax shift. */
   .accordion-gallery .ag-panel__media {
-    width: 100%;
-    height: var(--ag-media-size);
+    width: calc(100% + 40px);
+    height: 320px;
   }
   .ag-panel__tags {
     font-size: 0.65rem;
@@ -200,5 +202,6 @@
   .ag-panel,
   .ag-panel__media {
     will-change: auto;
+    transition: none;
   }
 }

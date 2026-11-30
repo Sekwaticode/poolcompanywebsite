@@ -8,6 +8,19 @@
   --color-navy: #0b2545;
 }
 
+/* shadcn semantic tokens. `static` always emits them: components in
+   components/ui also read them through plain var(). */
+@theme static {
+  --color-background: #ffffff;
+  --color-foreground: #0b2545;
+  --color-card: #ffffff;
+  --color-card-foreground: #0b2545;
+  --color-muted: #f5f5f5;
+  --color-primary: #0077be;
+  --color-border: #e5e5e5;
+  --color-ring: #0077be;
+}
+
 body {
   @apply bg-pool font-sans text-white antialiased;
 }

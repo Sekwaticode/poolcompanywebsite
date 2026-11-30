@@ -3,35 +3,16 @@ import { AquaButton } from "@/components/ui/aqua-button";
 import { GoogleRating } from "@/components/ui/google-rating";
 import { WaterRipple } from "@/components/ui/water-ripple";
 
-const NAV_LINKS = ["Home", "About Us", "Services", "Projects", "Blogs"];
-
 export default function Hero() {
   return (
-    <section className="relative min-h-dvh w-full overflow-hidden pb-[28vh] sm:pb-0">
+    <section id="home" className="relative min-h-dvh w-full overflow-hidden pb-[28vh] sm:pb-0">
       <WaterRipple text="POOLIFY" backgroundColor="#0077BE" />
 
-      <header className="relative z-10 mx-auto flex max-w-7xl items-center justify-between px-6 py-6 lg:px-10">
+      {/* SectionNav is pinned at the top: beside these on lg, above them on smaller screens. */}
+      <header className="relative z-10 mx-auto flex max-w-7xl items-center justify-between px-6 pt-24 pb-6 lg:px-10 lg:pt-6">
         <a href="#" className="flex items-center gap-2" aria-label="Poolify home">
           <Logo />
         </a>
-
-        <nav className="hidden items-center gap-9 lg:flex">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link}
-              href="#"
-              className="text-sm font-semibold uppercase tracking-wide transition hover:text-white/70"
-            >
-              {link}
-            </a>
-          ))}
-          <button className="flex items-center gap-1 text-sm font-semibold uppercase tracking-wide transition hover:text-white/70">
-            More Pages
-            <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden>
-              <path d="m6 9 6 6 6-6" />
-            </svg>
-          </button>
-        </nav>
 
         <AquaButton href="tel:+15550194827" size="sm" aria-label="Call (555) 019-4827">
           <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden>

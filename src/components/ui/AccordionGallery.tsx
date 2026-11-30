@@ -77,6 +77,7 @@ const AccordionGallery = ({
   const tlRef = useRef<gsap.core.Timeline | null>(null);
   const firstRunRef = useRef(true);
   const mediaSizeRef = useRef(320);
+  const activeAtPressRef = useRef<number | null>(null);
 
   const vertical = orientation === 'vertical';
   const count = items.length;
@@ -166,9 +167,12 @@ const AccordionGallery = ({
       const total = vertical ? rect.height : rect.width;
       const usable = Math.max(total - gap * (count - 1), 120);
       const size = Math.max(140, usable * Math.min(Math.max(expandRatio, 0.2), 0.9) * 1.22);
+      // On mobile the gallery changes height while a panel opens; re-running the
+      // layout then would keep restarting the animation.
+      const changed = size !== mediaSizeRef.current;
       mediaSizeRef.current = size;
       el.style.setProperty('--ag-media-size', `${size}px`);
-      applyLayout(!firstRunRef.current);
+      if (changed) applyLayout(!firstRunRef.current);
     };
 
     measure();
@@ -194,13 +198,21 @@ const AccordionGallery = ({
   };
 
   const handleClick = (i: number, e: MouseEvent) => {
-    if (i !== active) {
+    // A tap fires mouseenter and focus before click, which already activate the
+    // panel. Compare with what was open when the press began, so the first tap
+    // opens the panel and only a second one follows its link.
+    const activeBefore = activeAtPressRef.current ?? active;
+    activeAtPressRef.current = null;
+    if (i !== activeBefore) {
       e.preventDefault();
       setActive(i);
+    } else if (items[i].link === '#') {
+      e.preventDefault(); // Placeholder link: don't jump to the top of the page.
     }
   };
 
   const handleKeyDown = (i: number, e: KeyboardEvent) => {
+    activeAtPressRef.current = null;
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
       e.preventDefault();
       setActive((i + 1) % count);
@@ -239,6 +251,9 @@ const AccordionGallery = ({
             className={`ag-panel${isActive ? ' ag-panel--active' : ''}`}
             style={{ borderRadius: `${radius}px` }}
             href={item.link || undefined}
+            onPointerDown={() => {
+              activeAtPressRef.current = active;
+            }}
             onClick={e => handleClick(i, e)}
             onMouseEnter={() => handleEnter(i)}
             onFocus={() => setActive(i)}
