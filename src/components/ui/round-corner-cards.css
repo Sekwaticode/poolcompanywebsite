@@ -1,0 +1,148 @@
+/*
+ * Round corner cards: a coloured top half that curves into a light bottom half.
+ * Each curve is two stacked strips: the lower strip takes the other half's colour
+ * and the upper strip rounds one corner, so the halves read as one bent shape.
+ * Set --rc-color on a card for its colour.
+ */
+.rc-card {
+  --rc-color: #0077be;
+  --rc-surface: #e8f1f8;
+  --rc-ink: #0b2545;
+  --rc-curve: 80px;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 350px;
+  height: 520px;
+  overflow: hidden;
+  border-radius: 40px;
+  background: var(--rc-surface);
+  box-shadow: 0 24px 40px -28px rgba(11, 37, 69, 0.55);
+}
+
+/* Glass sheen over the left half. */
+.rc-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 50% 0 0;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.1);
+  pointer-events: none;
+}
+
+.rc-card__icon {
+  position: relative;
+  display: flex;
+  flex: 1 1 50%;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: calc(var(--rc-curve) / 2);
+  background: var(--rc-color);
+  color: #fff;
+}
+
+.rc-card__icon svg {
+  position: relative;
+  z-index: 1;
+  width: 96px;
+  height: 96px;
+  stroke-width: 1.25;
+}
+
+.rc-card__icon::before,
+.rc-card__icon::after,
+.rc-card__content::before,
+.rc-card__content::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: var(--rc-curve);
+}
+
+.rc-card__icon::before {
+  bottom: 0;
+  background: var(--rc-surface);
+}
+
+.rc-card__icon::after {
+  bottom: 0;
+  background: var(--rc-color);
+  border-bottom-left-radius: var(--rc-curve);
+}
+
+.rc-card__content {
+  position: relative;
+  display: flex;
+  flex: 1 1 50%;
+  align-items: center;
+  justify-content: center;
+  background: var(--rc-surface);
+}
+
+.rc-card__content::before {
+  top: 0;
+  background: var(--rc-color);
+}
+
+.rc-card__content::after {
+  top: 0;
+  background: var(--rc-surface);
+  border-top-right-radius: var(--rc-curve);
+}
+
+.rc-card__text {
+  position: relative;
+  z-index: 3;
+  padding: 20px 30px;
+  text-align: center;
+  color: var(--rc-ink);
+}
+
+.rc-card__text h3 {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.rc-card__text p {
+  margin: 10px 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--rc-ink) 75%, transparent);
+}
+
+.rc-card__text a {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 12px 25px;
+  border-radius: 30px;
+  background: var(--rc-color);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.rc-card__text a:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+}
+
+.rc-card__text a:focus-visible {
+  outline: 2px solid var(--rc-color);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rc-card__text a {
+    transition: none;
+  }
+  .rc-card__text a:hover {
+    transform: none;
+  }
+}
