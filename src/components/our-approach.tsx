@@ -68,7 +68,7 @@ export default function OurApproach() {
           {STATS.map((stat, i) => (
             <div key={stat.label} className="flex flex-col-reverse">
               <dt className="mt-3 text-sm text-neutral-500">{stat.label}</dt>
-              <dd className="flex items-baseline gap-2 font-display text-5xl font-bold tracking-tight text-neutral-800 sm:text-6xl">
+              <dd className="flex items-baseline gap-2 font-display text-4xl font-bold tracking-tight text-neutral-800 min-[360px]:text-5xl sm:text-6xl">
                 <CountUp to={stat.value} separator=" " duration={2} delay={i * 0.12} mode="roll" replayOnHover />
                 <span>{stat.suffix}</span>
               </dd>

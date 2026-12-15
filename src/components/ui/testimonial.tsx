@@ -88,7 +88,8 @@ const revealVariants: Variants = {
     y: 0,
     opacity: 1,
     filter: "blur(0px)",
-    transition: { delay: i * 0.4, duration: 0.5 },
+    // Short stagger: on desktop the cards still cascade; on mobile each card reveals as it scrolls in.
+    transition: { delay: i * 0.12, duration: 0.5 },
   }),
   hidden: { filter: "blur(10px)", y: -20, opacity: 0 },
 };
@@ -144,7 +145,7 @@ function ClientFeedback() {
           </TimelineContent>
         </article>
 
-        <div className="flex w-full flex-col gap-3 pt-12 pb-16 lg:grid lg:grid-cols-3">
+        <div className="flex w-full flex-col gap-3 pt-12 lg:grid lg:grid-cols-3">
           {COLUMNS.map((column, c) => (
             <div key={c} className="h-full gap-3 md:flex lg:flex-col">
               {column.map((item) => {

@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode, RefObject } from "react";
+import { useRef, type ReactNode, type RefObject } from "react";
 import { motion, useInView, useReducedMotion, type Variants } from "motion/react";
 
 // Motion components are created once, here, never during render.
@@ -49,12 +49,18 @@ export function TimelineContent({
   className,
   children,
 }: TimelineContentProps) {
-  const inView = useInView(timelineRef, { once, amount: 0.15 });
+  const self = useRef<HTMLDivElement>(null);
+  // Starts once the container is in view AND this element is on screen, so items far down a
+  // stacked (mobile) layout reveal when the reader reaches them instead of all at once off-screen.
+  const containerInView = useInView(timelineRef, { once, amount: 0.15 });
+  const selfInView = useInView(self, { once, amount: 0.2 });
+  const inView = containerInView && selfInView;
   const reduced = useReducedMotion();
   const Tag = TAGS[as] as typeof motion.div;
 
   return (
     <Tag
+      ref={self}
       className={className}
       custom={animationNum}
       variants={customVariants}
