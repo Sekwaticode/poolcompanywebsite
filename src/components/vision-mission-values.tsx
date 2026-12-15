@@ -22,13 +22,13 @@ const CARDS: RoundCornerCard[] = [
     description: "Quality without shortcuts, clear communication, and care after handover.",
     icon: <Gem />,
     color: "#0b2545",
-    link: { label: "Talk To Us", href: "tel:+15550194827" },
+    link: { label: "Talk To Us", href: "tel:+27721234567" },
   },
 ];
 
 export default function VisionMissionValues() {
   return (
-    <section id="values" aria-labelledby="values-heading" className="bg-white pb-20 text-neutral-900 sm:pb-28">
+    <section id="values" aria-labelledby="values-heading" className="pb-20 text-neutral-900 sm:pb-28">
       <div className="mx-auto max-w-6xl px-6">
         <div className="text-center">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-neutral-100 py-1 pl-2 pr-3 text-xs font-medium uppercase tracking-wide text-neutral-500">

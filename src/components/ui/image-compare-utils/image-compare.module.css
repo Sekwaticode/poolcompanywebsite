@@ -1,0 +1,130 @@
+.root {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--radius-panel, 1.625rem);
+  background: var(--surface-muted, #f5f5f5);
+  cursor: ew-resize;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  /* Let the page scroll vertically; sideways drags belong to the divider. */
+  touch-action: pan-y;
+}
+
+.root[data-orientation="vertical"] {
+  cursor: ns-resize;
+  touch-action: pan-x;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+}
+
+.layer > img,
+.layer > picture,
+.layer > picture > img,
+.layer > video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.chip {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  padding: 0.3rem var(--space-3, 0.75rem);
+  border-radius: var(--radius-pill, 9999px);
+  background: oklch(0% 0 0 / 0.42);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: var(--text-xs, 0.75rem);
+  font-weight: 500;
+  line-height: var(--leading-body, 1.4);
+  letter-spacing: var(--tracking-body, -0.01em);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.chip[data-place="end"] {
+  left: auto;
+  right: 12px;
+}
+
+.chip[data-place="bottom"] {
+  top: auto;
+  bottom: 12px;
+}
+
+/* Full-frame box whose top-left corner is translated to the divider's pivot,
+   so percentage translates resolve against the frame size. */
+.pivot {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.rotor,
+.handleSlot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+}
+
+.line {
+  position: absolute;
+  top: -2000px;
+  left: -1px;
+  width: 2px;
+  height: 4000px;
+  background: #fff;
+  box-shadow: 0 0 8px oklch(0% 0 0 / 0.25);
+}
+
+.handle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border, #e5e5e5);
+  border-radius: var(--radius-pill, 9999px);
+  background: var(--surface-raised, #fff);
+  color: var(--foreground, #0b2545);
+  box-shadow: var(--shadow-raised, 0 6px 18px rgb(0 0 0 / 0.07));
+  cursor: grab;
+  pointer-events: auto;
+  outline: none;
+  transition: box-shadow var(--duration-fast, 160ms) var(--ease-standard, ease);
+}
+
+.handle:focus-visible:not([data-quiet]) {
+  outline: 2px solid var(--color-ring, #0077be);
+  outline-offset: 3px;
+}
+
+.root[data-dragging] .handle {
+  cursor: grabbing;
+}
+
+.chevrons {
+  display: flex;
+  align-items: center;
+}
+
+.chevron {
+  display: flex;
+  margin: 0 -3px;
+}

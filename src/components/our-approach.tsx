@@ -13,7 +13,7 @@ const STATS: Stat[] = [
 
 export default function OurApproach() {
   return (
-    <section id="approach" aria-labelledby="approach-heading" className="bg-white py-20 text-neutral-900 sm:py-28">
+    <section id="approach" aria-labelledby="approach-heading" className="py-20 text-neutral-900 sm:py-28">
       <div className="mx-auto max-w-6xl px-6">
         <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-10">
           <img

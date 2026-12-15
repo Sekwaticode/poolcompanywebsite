@@ -5,7 +5,7 @@ import { WaterRipple } from "@/components/ui/water-ripple";
 
 export default function Hero() {
   return (
-    <section id="home" className="relative min-h-dvh w-full overflow-hidden pb-[28vh] sm:pb-0">
+    <section id="home" className="relative min-h-dvh bg-pool w-full overflow-hidden pb-[28vh] sm:pb-0">
       <WaterRipple text="POOLIFY" backgroundColor="#0077BE" />
 
       {/* SectionNav is pinned at the top: beside these on lg, above them on smaller screens. */}
@@ -14,11 +14,11 @@ export default function Hero() {
           <Logo />
         </a>
 
-        <AquaButton href="tel:+15550194827" size="sm" aria-label="Call (555) 019-4827">
+        <AquaButton href="tel:+2771234567" size="sm" aria-label="Call (072) 123 4567">
           <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden>
             <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" />
           </svg>
-          <span className="hidden sm:inline">Call (555) 019-4827</span>
+          <span className="hidden sm:inline">Call (072) 123 4567</span>
         </AquaButton>
       </header>
 

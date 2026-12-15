@@ -1,6 +1,6 @@
 import { useEffect, useState, type MouseEvent } from "react";
 import { useLenis } from "lenis/react";
-import { House, Images, ListChecks, Target } from "lucide-react";
+import { Columns2, House, Images, ListChecks, MessageSquareQuote, Target } from "lucide-react";
 import {
   LiquidGlassContourNavigation,
   useSectionSpy,
@@ -12,7 +12,9 @@ const ITEMS: ContourItem[] = [
   { id: "home", href: "#home", label: "Home", icon: <House /> },
   { id: "approach", href: "#approach", label: "Approach", icon: <Target /> },
   { id: "process", href: "#process", label: "Process", icon: <ListChecks /> },
-  { id: "projects", href: "#projects", label: "Projects", icon: <Images /> },
+  { id: "services", href: "#services", label: "Services", icon: <Images /> },
+  { id: "projects", href: "#projects", label: "Projects", icon: <Columns2 /> },
+  { id: "testimonials", href: "#testimonials", label: "Reviews", icon: <MessageSquareQuote /> },
 ];
 
 const IDS = ITEMS.map((item) => item.id);

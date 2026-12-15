@@ -6,6 +6,16 @@
     <title>Poolify</title>
   </head>
   <body>
+    <!-- Netlify Forms detects forms in static HTML at deploy time. This hidden copy registers the
+         React quote form (src/components/ui/contact-01-utils/contact-form.tsx); keep the fields in sync. -->
+    <form name="quote" data-netlify="true" netlify-honeypot="company" hidden>
+      <input name="company" />
+      <input name="name" />
+      <input name="email" />
+      <input name="phone" />
+      <select name="project"></select>
+      <textarea name="message"></textarea>
+    </form>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

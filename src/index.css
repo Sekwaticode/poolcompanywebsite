@@ -21,6 +21,25 @@
   --color-ring: #0077be;
 }
 
+/* Tokens read by components/ui/image-compare (plain CSS module vars). */
+:root {
+  --background: oklch(100% 0 0);
+  --foreground: oklch(15% 0 0);
+  --border: oklch(93.5% 0 0);
+  --surface-muted: oklch(97.8% 0 0);
+  --surface-raised: oklch(100% 0 0);
+  --border-strong: oklch(82% 0 0);
+  --shadow-raised: 0 6px 18px oklch(0% 0 0 / .065), 0 1px 3px oklch(0% 0 0 / .035);
+  --space-3: .75rem;
+  --radius-panel: 1.625rem;
+  --radius-pill: 9999px;
+  --text-xs: .75rem;
+  --leading-body: 1.4;
+  --tracking-body: -.01em;
+  --duration-fast: 160ms;
+  --ease-standard: cubic-bezier(.22,1,.36,1);
+}
+
 body {
   @apply bg-pool font-sans text-white antialiased;
 }
